@@ -1,0 +1,20 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block content %}
+<div class="auth-form-card">
+    <h2>Créer un compte</h2>
+    <p>Créez un compte pour commencer à gérer vos tâches.</p>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Créer un compte</button>
+    </form>
+
+    <p class="helper-links">
+        <a href="{% url 'login' %}">Déjà un compte ? Se connecter</a>
+    </p>
+</div>
+{% endblock %}

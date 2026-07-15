@@ -1,0 +1,13 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}A propos{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>A propos</h2>
+    <p>Notre application vous permet de mieux organiser vos taches  </p>
+        <a href="{% url 'tache_create' %}">Ajouter</button><br>
+        <a href="{% url 'tache_list' %}">Liste des taches</a>
+    </form>
+</div>
+{% endblock %}

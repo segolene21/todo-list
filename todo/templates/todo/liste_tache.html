@@ -1,0 +1,52 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Ma liste de tâches{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1">Ma liste de tâches</h2>
+        <p class="text-muted mb-0">Gérez vos tâches rapidement.</p>
+    </div>
+    <a href="{% url 'tache_create' %}" class="btn btn-primary">Ajouter une tâche</a>
+</div>
+
+{% if taches %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Titre</th>
+                <th scope="col">Description</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Date d'échéance</th>
+                <th scope="col" class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tache in taches %}
+            <tr>
+                <td>{{ tache.title }}</td>
+                <td>{{ tache.description|default:"-" }}</td>
+                <td>
+                    {% if tache.statut == 'Terminé' %}
+                        <span class="badge bg-success">{{ tache.statut }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">{{ tache.statut }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ tache.date_echeance|date:"d/m/Y"|default:"-" }}</td>
+                <td class="text-center">
+                    <a href="{% url 'tache_update' tache.id %}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                    <a href="{% url 'tache_delete' tache.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    <a href="{% url 'tache_toggle_status' tache.id %}" class="btn btn-sm btn-outline-secondary">Basculer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info mb-0">Aucune tâche. <a href="{% url 'tache_create' %}">Créer une nouvelle tâche</a></div>
+{% endif %}
+{% endblock %}

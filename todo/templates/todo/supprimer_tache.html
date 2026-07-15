@@ -1,0 +1,15 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Supprimer une tâche{% endblock %}
+
+{% block content %}
+
+    <h2>Supprimer la tâche : {{ tache.title }}</h2>
+    <p class="alert-success">Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-danger mb-3 mt-5">Supprimer</button>
+        <a href="{% url 'tache_list' %}" class="btn btn-sm btn-outline-primary mb-3 mt-5">Annuler</a>
+    </form>
+
+{% endblock %}

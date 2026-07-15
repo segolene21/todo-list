@@ -1,0 +1,40 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="auth-form-card">
+    <h2>Connexion</h2>
+    <p>Veuillez vous connecter pour gérer vos tâches.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" action="" class="auth-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <a href="{% url 'tache_list' %}">Se connecter</button>
+    </form>
+
+    <p class="helper-links">
+        <a href="{% url 'signup' %}">Créer un compte</a>
+    </p>
+</div>
+{% endblock %}
